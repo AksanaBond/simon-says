@@ -109,10 +109,11 @@ const hardLabel = document.createElement('label');
 hardLabel.setAttribute('for', 'hard-level');
 hardLabel.textContent = 'Hard';
 const roundHeading = document.createElement('h3');
-roundHeading.classList.add('round');
+roundHeading.classList.add('round-heading');
 roundHeading.textContent = 'Round:';
-const roundNumber = document.createElement('span');
-roundNumber.textContent = '1';
+const round = document.createElement('span');
+round.classList.add('round');
+round.textContent = '1';
 const textKeys = document.createElement('div');
 textKeys.classList.add('text');
 const inputkeys = document.createElement('span');
@@ -131,7 +132,7 @@ levelsDiv.appendChild(mediumInput);
 levelsDiv.appendChild(mediumLabel);
 levelsDiv.appendChild(hardInput);
 levelsDiv.appendChild(hardLabel);
-roundHeading.appendChild(roundNumber);
+roundHeading.appendChild(round);
 textKeys.appendChild(inputkeys);
 document.body.prepend(container);
 document.body.prepend(heading);
@@ -174,4 +175,62 @@ createkeyboard('easy');
 // change levels
 levelsDiv.addEventListener('change', (event) => {
   createkeyboard(event.target.value);
+});
+//random generate sequence
+function generateSequence(level, round) {
+  let sequence = [];
+  let symbolsFromLevel;
+  switch (level) {
+    case 'easy':
+      symbolsFromLevel = easyLevel;
+      break;
+    case 'medium':
+      symbolsFromLevel = mediumLevel;
+      break;
+    case 'hard':
+      symbolsFromLevel = hardLevel;
+      break;
+  }
+  const symbolsLength = round * 2;
+  for (let i = 0; i < symbolsLength; i++) {
+    const randomIndex = Math.floor(Math.random() * symbolsFromLevel.length);
+    sequence.push(symbolsFromLevel[randomIndex]);
+  }
+  console.log(sequence);
+  return sequence;
+}
+// display sequence
+async function displaySequence(sequence) {
+  const keys = document.querySelectorAll('.key');
+
+  // disable keys
+  keys.forEach((key) => (key.classList.add('disable')));
+
+  for (let i = 0; i < sequence.length; i++) {
+    const keyToHighlight = [...keys].find(
+      (key) => key.textContent == sequence[i],
+    );
+
+    if (keyToHighlight) {
+      keyToHighlight.classList.add('hightlight');
+      await delay(400); // pause 0.4
+      keyToHighlight.classList.remove('hightlight');
+      await delay(200); // pause between highlight
+    }
+  }
+
+  // Делаем кнопки активными после показа последовательности
+  keys.forEach((key) => (key.classList.remove('disable')));
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// start the game
+startButton.addEventListener('click', async () => {
+  const round = 1;
+  const level = document.querySelector('input[name="level"]:checked').value;
+  const sequence = generateSequence(level, round);
+  await displaySequence(sequence);
 });

@@ -15,28 +15,28 @@ body {
   padding: 30px;
 }
 .button {
-    background-color: rgb(78, 86, 98);
-    color:#f0ffff;
-    font-size: 18px;
-    padding: 10px;
-    letter-spacing: 0.03em;
+  background-color: rgb(78, 86, 98);
+  color: #f0ffff;
+  font-size: 18px;
+  padding: 10px;
+  letter-spacing: 0.03em;
 }
 .levels {
-    display: flex;
-    justify-content: center;
-    gap:20px;
-    padding: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
 }
-.round {
-    padding-left: 10px;
-    color:rgb(31, 119, 137);
-    margin-top: 0;
+.round-heading {
+  padding-left: 10px;
+  color: rgb(31, 119, 137);
+  margin-top: 0;
 }
 .text {
-    border: 2px solid black;
-    padding: 10px;
-    width: 30vw;
-    margin: 10px auto;
+  border: 2px solid black;
+  padding: 10px;
+  width: 30vw;
+  margin: 10px auto;
 }
 .keyboard {
   display: flex;
@@ -48,6 +48,12 @@ body {
 .key {
   width: 50px;
   height: 50px;
-  background-color: rgb(202, 222, 226);
+  background-color: rgb(171, 220, 230);
   border-radius: 4px;
+}
+.disable {
+  pointer-events: none;
+}
+.hightlight {
+  background-color: #ffffff;
 }
