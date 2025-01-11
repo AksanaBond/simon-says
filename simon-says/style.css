@@ -22,6 +22,7 @@ body {
   letter-spacing: 0.03em;
   margin-right: 10px;
   transition: all ease 0.3s;
+  border: 3px solid rgba(22, 38, 39, 0.824);
 }
 .button:not([disabled]):active {
  transform: translateY(3px);
@@ -34,9 +35,13 @@ body {
   padding: 30px;
 }
 .round-heading {
-  padding-left: 10px;
   color: rgb(31, 119, 137);
-  margin-top: 0;
+}
+.wrapper {
+  display: flex;
+  justify-content:flex-start;
+  align-items: center;
+  gap: 30%;
 }
 .text {
   border: 2px solid black;

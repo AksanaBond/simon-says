@@ -78,9 +78,11 @@ startButton.textContent = 'Start';
 const newGameButton = document.createElement('button');
 newGameButton.classList.add('button');
 newGameButton.textContent = 'New game';
+newGameButton.style.display = 'none';
 const repeatButton = document.createElement('button');
 repeatButton.classList.add('button');
 repeatButton.textContent = 'Repeat the sequence';
+repeatButton.style.display = 'none';
 const levelsDiv = document.createElement('div');
 levelsDiv.classList.add('levels');
 const easyInput = document.createElement('input');
@@ -111,9 +113,14 @@ hardLabel.textContent = 'Hard';
 const roundHeading = document.createElement('h3');
 roundHeading.classList.add('round-heading');
 roundHeading.textContent = 'Round:';
-const round = document.createElement('span');
-round.classList.add('round');
-round.textContent = '4';
+const roundNumber = document.createElement('span');
+roundNumber.classList.add('round');
+roundNumber.textContent = '1';
+const congratulation = document.createElement('h2');
+congratulation.textContent = 'COOL!';
+congratulation.style.display = 'none';
+const roundCongratulation = document.createElement('div');
+roundCongratulation.classList.add('wrapper');
 const textKeys = document.createElement('div');
 textKeys.classList.add('text');
 const inputkeys = document.createElement('span');
@@ -124,7 +131,9 @@ container.appendChild(startButton);
 container.appendChild(newGameButton);
 container.appendChild(repeatButton);
 container.appendChild(levelsDiv);
-container.appendChild(roundHeading);
+container.appendChild(roundCongratulation);
+roundCongratulation.appendChild(roundHeading);
+roundCongratulation.appendChild(congratulation);
 container.appendChild(textKeys);
 container.appendChild(keyboard);
 levelsDiv.appendChild(easyInput);
@@ -133,7 +142,7 @@ levelsDiv.appendChild(mediumInput);
 levelsDiv.appendChild(mediumLabel);
 levelsDiv.appendChild(hardInput);
 levelsDiv.appendChild(hardLabel);
-roundHeading.appendChild(round);
+roundHeading.appendChild(roundNumber);
 textKeys.appendChild(inputkeys);
 document.body.prepend(container);
 document.body.prepend(heading);
@@ -179,8 +188,12 @@ levelsDiv.addEventListener('change', (event) => {
   createkeyboard(event.target.value);
 });
 //random generate sequence
+let sequence = [];
+
+let isRepeatButton = true;
+
 function generateSequence(level, round) {
-  let sequence = [];
+  sequence = [];
   let symbolsFromLevel;
   switch (level) {
     case 'easy':
@@ -234,14 +247,23 @@ function delay(ms) {
 }
 
 // start the game
+const levels = document.querySelectorAll('input[type="radio"]');
 startButton.addEventListener('click', async () => {
+  startButton.style.display = 'none';
+  newGameButton.style.display = 'inline';
+  repeatButton.style.display = 'inline';
   const round = 1;
   const level = document.querySelector('input[name="level"]:checked').value;
+  [...levels].forEach((ev) => {
+    ev.disabled = true;
+  })
   const sequence = generateSequence(level, round);
   await displaySequence(sequence);
+
+
 });
 // input sequence virtual keyboard
-const userSequence = [];
+let userSequence = [];
 keyboard.addEventListener('click', (event) => {
   if (event.target.classList.contains('key') && !event.target.disabled) {
     const key = event.target;
@@ -249,35 +271,109 @@ keyboard.addEventListener('click', (event) => {
     setTimeout(() => key.classList.remove('input-hightlight'), 200);
     inputkeys.textContent += key.textContent;
     userSequence.push(key.textContent);
+    ckeckAnswer();
   }
 });
 // input sequence physical keyboard
 let keyPressed = false; // флаг для определения нажата или нет уже клавиатура
 document.addEventListener('keydown', (event) => {
-  const buttonKey = document.querySelector('.key')
-  if(!keyPressed && !buttonKey.classList.contains('disable') ) {
-keyPressed = true;
-const key = event.key.toUpperCase(); // Привести  к верхнему регистру
-  console.log(key);
-  const keys = document.querySelectorAll('.key');
-  const keyOnVirtualKeyboard = [...keys].find(
-    // ПОИСК СИМВОЛА НА ВИРТУАЛЬНОЙ КЛАВИАТУРЕ
-    (symbol) => symbol.textContent == key,
-  );
-  console.log(keyOnVirtualKeyboard);
-  if (keyOnVirtualKeyboard && !keyOnVirtualKeyboard.disabled) {
-    keyOnVirtualKeyboard.classList.add('input-hightlight');
-    setTimeout(
-      () => keyOnVirtualKeyboard.classList.remove('input-hightlight'),
-      100,
+  const buttonKey = document.querySelector('.key');
+  if (!keyPressed && !buttonKey.classList.contains('disable')) {
+    keyPressed = true;
+    const key = event.key.toUpperCase(); // Привести  к верхнему регистру
+    console.log(key);
+    const keys = document.querySelectorAll('.key');
+    const keyOnVirtualKeyboard = [...keys].find(
+      // ПОИСК СИМВОЛА НА ВИРТУАЛЬНОЙ КЛАВИАТУРЕ
+      (symbol) => symbol.textContent == key,
     );
-    inputkeys.textContent += keyOnVirtualKeyboard.textContent;
-    userSequence.push(key);
-  }
-  document.addEventListener('keyup', () => {
-    keyPressed = false;
-  }, { once: true });
+    console.log(keyOnVirtualKeyboard);
+    if (keyOnVirtualKeyboard && !keyOnVirtualKeyboard.disabled) {
+      keyOnVirtualKeyboard.classList.add('input-hightlight');
+      setTimeout(
+        () => keyOnVirtualKeyboard.classList.remove('input-hightlight'),
+        100,
+      );
+      inputkeys.textContent += keyOnVirtualKeyboard.textContent;
+      userSequence.push(key);
+      ckeckAnswer();
+    }
+    document.addEventListener(
+      'keyup',
+      () => {
+        keyPressed = false;
+      },
+      { once: true },
+    );
   }
 });
 // checkAnswer
-
+function ckeckAnswer() {
+  for (let i = 0; i < userSequence.length; i++) {
+    if (userSequence[i] != sequence[i]) {
+      congratulation.textContent = 'ERROR';
+      congratulation.style.display = 'block';
+      return;
+    }
+  }
+  if (userSequence.length === sequence.length && round < 5) {
+    congratulation.textContent = 'COOL!';
+    congratulation.style.display = 'block';
+    repeatButton.textContent = 'Next';
+    repeatButton.disabled = false;
+    isRepeatButton = false;
+    sequence = [];
+    userSequence = [];
+  }
+  if (userSequence.length === sequence.length && round == 5) {
+    congratulation.style.display = 'block';
+    congratulation.textContent = 'Congratulations! You won!';
+    repeatButton.disabled = true;
+    [...levels].forEach((ev) => {
+      ev.disabled = true;
+    })
+    sequence = [];
+    userSequence = [];
+  }
+}
+// next round
+let round = 1;
+repeatButton.addEventListener('click', async () => {
+  if (isRepeatButton) {
+    // repeat
+    inputkeys.textContent = '';
+    userSequence = [];
+    congratulation.style.display = 'none';
+    await displaySequence(sequence);
+    repeatButton.disabled = true;
+  } else {
+    // next
+    round++;
+    roundNumber.textContent = round;
+    repeatButton.textContent = 'Repeat the sequence';
+    isRepeatButton = true;
+    inputkeys.textContent = '';
+    congratulation.style.display = 'none';
+    const level = document.querySelector('input[name="level"]:checked').value;
+    generateSequence(level, round);
+    await displaySequence(sequence);
+  }
+});
+// newGameButton
+newGameButton.addEventListener('click', () => {
+  round = 1;
+  roundNumber.textContent = round;
+  repeatButton.textContent = 'Repeat the sequence';
+  isRepeatButton = true;
+  inputkeys.textContent = '';
+  congratulation.style.display = 'none';
+  startButton.style.display = 'inline';
+  newGameButton.style.display = 'none';
+  repeatButton.style.display = 'none';
+  [...levels].forEach((ev) => {
+    ev.disabled = false;
+  })
+});
+const keysOnkeyboard = document.querySelectorAll('.key');
+  // disable keys
+  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
