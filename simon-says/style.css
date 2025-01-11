@@ -20,7 +20,13 @@ body {
   font-size: 18px;
   padding: 10px;
   letter-spacing: 0.03em;
+  margin-right: 10px;
+  transition: all ease 0.3s;
 }
+.button:not([disabled]):active {
+ transform: translateY(3px);
+}
+
 .levels {
   display: flex;
   justify-content: center;
@@ -37,6 +43,7 @@ body {
   padding: 10px;
   width: 30vw;
   margin: 10px auto;
+  text-align: center;
 }
 .keyboard {
   display: flex;
@@ -56,4 +63,7 @@ body {
 }
 .hightlight {
   background-color: #ffffff;
+}
+.input-hightlight {
+  background-color: rgb(244, 206, 157);
 }

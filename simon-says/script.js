@@ -113,11 +113,12 @@ roundHeading.classList.add('round-heading');
 roundHeading.textContent = 'Round:';
 const round = document.createElement('span');
 round.classList.add('round');
-round.textContent = '1';
+round.textContent = '4';
 const textKeys = document.createElement('div');
 textKeys.classList.add('text');
 const inputkeys = document.createElement('span');
-inputkeys.textContent = 'ABS';
+inputkeys.classList.add('inputsequence');
+
 // add elements in DOM
 container.appendChild(startButton);
 container.appendChild(newGameButton);
@@ -167,6 +168,7 @@ function createkeyboard(level) {
     const key = document.createElement('button');
     key.classList.add('key');
     key.textContent = keys[i];
+    key.setAttribute('data-name', keys[i]);
     keyboard.appendChild(key);
   }
 }
@@ -202,9 +204,12 @@ function generateSequence(level, round) {
 // display sequence
 async function displaySequence(sequence) {
   const keys = document.querySelectorAll('.key');
+  const buttons = document.querySelectorAll('.button');
 
   // disable keys
-  keys.forEach((key) => (key.classList.add('disable')));
+  keys.forEach((key) => key.classList.add('disable'));
+  // disable buttons
+  buttons.forEach((button) => (button.disabled = true));
 
   for (let i = 0; i < sequence.length; i++) {
     const keyToHighlight = [...keys].find(
@@ -220,7 +225,8 @@ async function displaySequence(sequence) {
   }
 
   // Делаем кнопки активными после показа последовательности
-  keys.forEach((key) => (key.classList.remove('disable')));
+  keys.forEach((key) => key.classList.remove('disable'));
+  buttons.forEach((button) => (button.disabled = false));
 }
 
 function delay(ms) {
@@ -234,3 +240,44 @@ startButton.addEventListener('click', async () => {
   const sequence = generateSequence(level, round);
   await displaySequence(sequence);
 });
+// input sequence virtual keyboard
+const userSequence = [];
+keyboard.addEventListener('click', (event) => {
+  if (event.target.classList.contains('key') && !event.target.disabled) {
+    const key = event.target;
+    key.classList.add('input-hightlight');
+    setTimeout(() => key.classList.remove('input-hightlight'), 200);
+    inputkeys.textContent += key.textContent;
+    userSequence.push(key.textContent);
+  }
+});
+// input sequence physical keyboard
+let keyPressed = false; // флаг для определения нажата или нет уже клавиатура
+document.addEventListener('keydown', (event) => {
+  const buttonKey = document.querySelector('.key')
+  if(!keyPressed && !buttonKey.classList.contains('disable') ) {
+keyPressed = true;
+const key = event.key.toUpperCase(); // Привести  к верхнему регистру
+  console.log(key);
+  const keys = document.querySelectorAll('.key');
+  const keyOnVirtualKeyboard = [...keys].find(
+    // ПОИСК СИМВОЛА НА ВИРТУАЛЬНОЙ КЛАВИАТУРЕ
+    (symbol) => symbol.textContent == key,
+  );
+  console.log(keyOnVirtualKeyboard);
+  if (keyOnVirtualKeyboard && !keyOnVirtualKeyboard.disabled) {
+    keyOnVirtualKeyboard.classList.add('input-hightlight');
+    setTimeout(
+      () => keyOnVirtualKeyboard.classList.remove('input-hightlight'),
+      100,
+    );
+    inputkeys.textContent += keyOnVirtualKeyboard.textContent;
+    userSequence.push(key);
+  }
+  document.addEventListener('keyup', () => {
+    keyPressed = false;
+  }, { once: true });
+  }
+});
+// checkAnswer
+
