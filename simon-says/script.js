@@ -118,6 +118,7 @@ roundNumber.classList.add('round');
 roundNumber.textContent = '1';
 const congratulation = document.createElement('h2');
 congratulation.textContent = 'COOL!';
+congratulation.classList.add('congratulation')
 congratulation.style.display = 'none';
 const roundCongratulation = document.createElement('div');
 roundCongratulation.classList.add('wrapper');
@@ -186,6 +187,9 @@ createkeyboard('easy');
 // change levels
 levelsDiv.addEventListener('change', (event) => {
   createkeyboard(event.target.value);
+  const keysOnkeyboard = document.querySelectorAll('.key');
+  // disable keys
+  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
 });
 //random generate sequence
 let sequence = [];
@@ -281,13 +285,12 @@ document.addEventListener('keydown', (event) => {
   if (!keyPressed && !buttonKey.classList.contains('disable')) {
     keyPressed = true;
     const key = event.key.toUpperCase(); // Привести  к верхнему регистру
-    console.log(key);
+
     const keys = document.querySelectorAll('.key');
     const keyOnVirtualKeyboard = [...keys].find(
       // ПОИСК СИМВОЛА НА ВИРТУАЛЬНОЙ КЛАВИАТУРЕ
       (symbol) => symbol.textContent == key,
     );
-    console.log(keyOnVirtualKeyboard);
     if (keyOnVirtualKeyboard && !keyOnVirtualKeyboard.disabled) {
       keyOnVirtualKeyboard.classList.add('input-hightlight');
       setTimeout(
@@ -313,6 +316,9 @@ function ckeckAnswer() {
     if (userSequence[i] != sequence[i]) {
       congratulation.textContent = 'ERROR';
       congratulation.style.display = 'block';
+      const keysOnkeyboard = document.querySelectorAll('.key');
+  // disable keys
+  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
       return;
     }
   }
@@ -324,6 +330,9 @@ function ckeckAnswer() {
     isRepeatButton = false;
     sequence = [];
     userSequence = [];
+    const keysOnkeyboard = document.querySelectorAll('.key');
+  // disable keys
+  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
   }
   if (userSequence.length === sequence.length && round == 5) {
     congratulation.style.display = 'block';
@@ -332,6 +341,9 @@ function ckeckAnswer() {
     [...levels].forEach((ev) => {
       ev.disabled = true;
     })
+    const keysOnkeyboard = document.querySelectorAll('.key');
+  // disable keys
+  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
     sequence = [];
     userSequence = [];
   }

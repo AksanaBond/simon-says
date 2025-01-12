@@ -41,7 +41,7 @@ body {
   display: flex;
   justify-content:flex-start;
   align-items: center;
-  gap: 30%;
+  gap: 40%;
 }
 .text {
   border: 2px solid black;
@@ -72,3 +72,34 @@ body {
 .input-hightlight {
   background-color: rgb(244, 206, 157);
 }
+.round {
+  padding-left: 5px;
+}
+.congratulation {
+  color: rgb(38, 77, 78);
+}
+@media only screen and (max-width: 1040px) {
+  .wrapper {
+    gap: 35%;
+  }
+}
+@media only screen and (max-width: 690px) {
+  .wrapper {
+    gap: 26%;
+  }
+  .button {
+    padding: 5px;
+    margin-bottom: 7px;
+  }
+}
+@media only screen and (max-width: 490px) {
+  .wrapper {
+    gap: 17%;
+  }
+  .button {
+    font-size: 16px;
+    padding: 5px;
+    margin-bottom: 7px;
+  }
+}
+
