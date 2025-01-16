@@ -118,7 +118,7 @@ roundNumber.classList.add('round');
 roundNumber.textContent = '1';
 const congratulation = document.createElement('h2');
 congratulation.textContent = 'COOL!';
-congratulation.classList.add('congratulation')
+congratulation.classList.add('congratulation');
 congratulation.style.display = 'none';
 const roundCongratulation = document.createElement('div');
 roundCongratulation.classList.add('wrapper');
@@ -260,11 +260,9 @@ startButton.addEventListener('click', async () => {
   const level = document.querySelector('input[name="level"]:checked').value;
   [...levels].forEach((ev) => {
     ev.disabled = true;
-  })
+  });
   const sequence = generateSequence(level, round);
   await displaySequence(sequence);
-
-
 });
 // input sequence virtual keyboard
 let userSequence = [];
@@ -282,7 +280,12 @@ keyboard.addEventListener('click', (event) => {
 let keyPressed = false; // флаг для определения нажата или нет уже клавиатура
 document.addEventListener('keydown', (event) => {
   const buttonKey = document.querySelector('.key');
-  if (!keyPressed && !buttonKey.classList.contains('disable')) {
+
+  if (
+    !keyPressed &&
+    !buttonKey.classList.contains('disable') &&
+    event.key?.length <= 1
+  ) {
     keyPressed = true;
     const key = event.key.toUpperCase(); // Привести  к верхнему регистру
 
@@ -317,8 +320,8 @@ function ckeckAnswer() {
       congratulation.textContent = 'ERROR';
       congratulation.style.display = 'block';
       const keysOnkeyboard = document.querySelectorAll('.key');
-  // disable keys
-  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
+      // disable keys
+      keysOnkeyboard.forEach((re) => re.classList.add('disable'));
       return;
     }
   }
@@ -331,8 +334,8 @@ function ckeckAnswer() {
     sequence = [];
     userSequence = [];
     const keysOnkeyboard = document.querySelectorAll('.key');
-  // disable keys
-  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
+    // disable keys
+    keysOnkeyboard.forEach((re) => re.classList.add('disable'));
   }
   if (userSequence.length === sequence.length && round == 5) {
     congratulation.style.display = 'block';
@@ -340,10 +343,10 @@ function ckeckAnswer() {
     repeatButton.disabled = true;
     [...levels].forEach((ev) => {
       ev.disabled = true;
-    })
+    });
     const keysOnkeyboard = document.querySelectorAll('.key');
-  // disable keys
-  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
+    // disable keys
+    keysOnkeyboard.forEach((re) => re.classList.add('disable'));
     sequence = [];
     userSequence = [];
   }
@@ -384,8 +387,8 @@ newGameButton.addEventListener('click', () => {
   repeatButton.style.display = 'none';
   [...levels].forEach((ev) => {
     ev.disabled = false;
-  })
+  });
 });
 const keysOnkeyboard = document.querySelectorAll('.key');
-  // disable keys
-  keysOnkeyboard.forEach((re) => re.classList.add('disable'));
+// disable keys
+keysOnkeyboard.forEach((re) => re.classList.add('disable'));

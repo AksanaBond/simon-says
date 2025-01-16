@@ -42,6 +42,8 @@ body {
   justify-content:flex-start;
   align-items: center;
   gap: 40%;
+  height: 35px;
+  margin-bottom: 10px;
 }
 .text {
   border: 2px solid black;
@@ -49,6 +51,7 @@ body {
   width: 30vw;
   margin: 10px auto;
   text-align: center;
+  height: 25px;
 }
 .keyboard {
   display: flex;
@@ -77,6 +80,7 @@ body {
 }
 .congratulation {
   color: rgb(38, 77, 78);
+  height: 40px;
 }
 @media only screen and (max-width: 1040px) {
   .wrapper {
@@ -95,11 +99,16 @@ body {
 @media only screen and (max-width: 490px) {
   .wrapper {
     gap: 17%;
+    align-content: center;
   }
   .button {
     font-size: 16px;
     padding: 5px;
     margin-bottom: 7px;
+  }
+  .congratulation {
+    font-size: 18px;
+    text-align: center;
   }
 }
 
